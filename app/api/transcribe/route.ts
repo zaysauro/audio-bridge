@@ -5,8 +5,13 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 export async function POST(request: Request) {
+  // A tela do próprio site chama esta rota sem chave; integrações externas continuam precisando do Bearer.
   const accessKey = process.env.AUDIO_BRIDGE_API_KEY;
-  if (accessKey && request.headers.get("authorization") !== `Bearer ${accessKey}`) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  let sameOrigin = false;
+  try { sameOrigin = !!origin && !!host && new URL(origin).host === host; } catch {}
+  if (accessKey && !sameOrigin && request.headers.get("authorization") !== `Bearer ${accessKey}`) {
     return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   }
 
