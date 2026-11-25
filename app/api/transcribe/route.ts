@@ -2,7 +2,7 @@ import { del } from "@vercel/blob";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export async function POST(request: Request) {
   const accessKey = process.env.AUDIO_BRIDGE_API_KEY;
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const extension = contentType.includes("wav") ? "wav"
       : contentType.includes("mp4") ? "mp4"
       : contentType.includes("webm") ? "webm"
-      : contentType.includes("ogg") ? "ogg"
+      : (contentType.includes("ogg") || contentType.includes("opus")) ? "ogg"
       : contentType.includes("flac") ? "flac"
       : "mp3";
 
