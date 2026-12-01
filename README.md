@@ -28,7 +28,7 @@ Configure um Blob Store na Vercel e adicione as variáveis de ambiente. Após al
 O motor padrão é `whisper-large-v3-turbo`, via API da Groq. A resposta inclui texto, idioma, duração e segmentos com timestamps quando fornecidos pelo provedor.
 
 ## Limites e segurança
-- Limite de envio e transcrição: 25 MB. Vídeos e arquivos acima de 25 MB são convertidos para MP3 leve no navegador antes do envio (a rota de API direta continua aceitando até 25 MB).
+- Limite de envio e transcrição: 25 MB. Arquivos maiores podem ser enviados pela página "Arquivos maiores de 25 MB" (/arquivos-grandes), que converte o áudio para MP3 leve no navegador antes do envio. A rota de API direta continua aceitando até 25 MB.
 - O plano gratuito da Groq tem limites de uso por organização e pode responder HTTP 429 quando a cota for atingida. Consulte https://console.groq.com/docs/rate-limits.
 - Arquivos temporários são removidos após a tentativa de transcrição.
 - Esta versão ainda não tem autenticação multiusuário, API keys individuais, cotas por cliente, histórico ou medição de consumo. Reforce esses controles antes de abrir o serviço como plataforma multi-tenant ou processar gravações confidenciais.
